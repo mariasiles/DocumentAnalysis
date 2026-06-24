@@ -1,0 +1,166 @@
+================================================================
+ANYSCRIPT DATASET — ANÁLISIS ESENCIAL
+Fecha análisis: 2026-06-02
+Fuente: /data/123-1/datasets/AnyScript/
+================================================================
+
+----------------------------------------------------------------
+1. DESCRIPCIÓN GENERAL
+----------------------------------------------------------------
+AnyScript es el dataset de la competición ICDAR 2026 sobre
+identificación de autores de escritura manuscrita a largo plazo.
+Está construido a partir de la Biblioteca Digital Hispánica (BNH)
+y cubre manuscritos del siglo XIV al XX (más de 500 años).
+
+El reto central: identificar al mismo autor en documentos
+separados décadas o siglos, algo que los sistemas actuales
+no abordan.
+
+----------------------------------------------------------------
+2. ESTADÍSTICAS GLOBALES (full dataset)
+----------------------------------------------------------------
+  Autores únicos          :  1.019
+  Volúmenes en catálogo   :  2.298
+  Volúmenes en disco      :  6.462  (carpetas en original/)
+  Páginas estimadas disco :  ~541.000 (media 83,8 pág/volumen)
+  Rango temporal          :  1350 – 1947
+
+  Nota: el catálogo JSON cubre 2.298 volúmenes (los que tienen
+  metadatos completos). En disco hay 6.462 carpetas porque el
+  split train/val incluye volúmenes adicionales.
+
+----------------------------------------------------------------
+3. SUBCONJUNTOS
+----------------------------------------------------------------
+  hw  (handwritten text)  :  2.180 volúmenes | 990 autores
+  score (music scores)    :    118 volúmenes
+
+  Tipos de documento principales (top categorías):
+    Teatro          : 1.155 volúmenes
+    Manuscritos     :   175
+    España          :   145
+    Historia        :   107
+    Zarzuelas       :    38
+    Partituras Música:   34
+
+----------------------------------------------------------------
+4. DISTRIBUCIÓN TEMPORAL (volúmenes con fecha conocida)
+----------------------------------------------------------------
+  Siglo XIV (1300s):    1 volumen
+  Siglo XV  (1400s):    3 volúmenes
+  Siglo XVI (1500s):   54 volúmenes
+  Siglo XVII(1600s):  259 volúmenes
+  Siglo XVIII(1700s): 289 volúmenes
+  Siglo XIX (1800s): 1.492 volúmenes   ← concentración principal
+  Siglo XX  (1900s):  122 volúmenes
+
+  → El 65% de los volúmenes son del siglo XIX.
+
+----------------------------------------------------------------
+5. PÁGINAS POR VOLUMEN
+----------------------------------------------------------------
+  Mínimo  :     1 página
+  Máximo  : 1.395 páginas
+  Media   :    90,7 páginas
+  Mediana :    44,5 páginas
+
+  → Alta variabilidad: muchos volúmenes son cortos (cartas,
+    fragmentos) pero algunos son libros/obras completos.
+
+----------------------------------------------------------------
+6. VOLÚMENES POR AUTOR
+----------------------------------------------------------------
+  Mínimo  :  1 volumen
+  Máximo  : 61 volúmenes
+  Media   :  2,2 volúmenes
+  Mediana :  1 volumen
+
+  Autores con > 5 volúmenes  :  63
+  Autores con > 10 volúmenes :  34
+
+  → La mayoría de autores (mediana=1) tienen UN solo volumen.
+    Esto hace el problema de identificación muy difícil.
+
+  Top 5 autores por número de volúmenes:
+    Author 33  → 61 vols  (obras de teatro, "Gerona", "drama")
+    Author 144 → 57 vols  (comedias en verso, s.XIX)
+    Author 41  → 47 vols  (juguetes cómicos, zarzuelas)
+    Author 3   → 41 vols  (canciones, partituras musicales)
+    Author 30  → 38 vols  (dramas populares, s.XIX)
+
+----------------------------------------------------------------
+7. ESTRUCTURA EN DISCO
+----------------------------------------------------------------
+  /AnyScript/
+  ├── original/           → 6.462 carpetas (1 por volumen)
+  │     └── {volID}/      → imágenes PNG: {volID}_{pagina}.png
+  ├── binarized/          → 6.462 carpetas (misma estructura,
+  │                          binarizado con Sauvola/Niblack)
+  ├── train_val_split/
+  │     ├── train/        → 6.454 volúmenes (imágenes directas)
+  │     └── val/          → 6.462 volúmenes (= gallery completa)
+  ├── queries/
+  │     ├── original/     → vacío (queries referenciadas por JSON)
+  │     └── binarized/    → vacío
+  └── JSONs de metadatos y splits (ver sección 8)
+
+----------------------------------------------------------------
+8. SPLITS TRAIN / VAL / TEST
+----------------------------------------------------------------
+  train    :  6.454 volúmenes
+  val      :  6.462 volúmenes (incluye todos los de train + 8)
+              → val actúa como gallery completa para retrieval
+  overlap  :  6.454 volúmenes en común
+
+  Test queries (hw, handwritten text):
+    hw_test_intra_in.json  →  50 queries  (mismo dominio)
+    hw_test_extra_in.json  →  60 queries  (distinto dominio)
+    hw_test_intra_out.json →  50 ground truth
+    hw_test_extra_out.json →  30 ground truth
+
+  Test competición (confidential):
+    confidential_test_set_book_level...txt  →  7.606 páginas
+    confidential_test_set_page_level...txt  →  ~500 páginas
+
+----------------------------------------------------------------
+9. FICHEROS JSON DISPONIBLES
+----------------------------------------------------------------
+  full_catalog_data.json      → metadatos de todos los volúmenes
+                                (fecha, categorías, título, num_pages)
+  full_authorship_data.json   → {author_to_manuscripts, id_to_author}
+  hw_catalog_data.json        → catálogo solo texto manuscrito
+  hw_authorship_data.json     → autoría solo texto manuscrito
+  score_catalog_data.json     → catálogo partituras musicales
+  score_metadata.json         → metadatos ampliados de partituras
+
+----------------------------------------------------------------
+10. MÉTRICAS DE EVALUACIÓN
+----------------------------------------------------------------
+  Recall@K  : proporción de documentos relevantes en top-K
+  mAP@50    : Mean Average Precision en top-50
+
+  Resultados competición (mejores equipos):
+    Task pages → mAP@50:    Team A = 0.961  (mejor)
+    Task books → mAP@50:    Team B = 0.841  (mejor)
+    Task books → Recall@50: Team B = 0.092  (máx teórico: 0.160)
+
+  → El recall en books es bajísimo (~9%), lo que confirma
+    que la variación temporal sigue siendo un problema abierto.
+
+----------------------------------------------------------------
+11. OBSERVACIONES CLAVE
+----------------------------------------------------------------
+  - El dataset es MUY desbalanceado: la mayoría de autores
+    tienen 1 solo volumen, haciendo casi imposible aprender
+    su estilo con pocas muestras.
+  - La concentración en el s.XIX puede introducir sesgo
+    temporal en los modelos entrenados.
+  - Hay dos dominios bien diferenciados (texto vs. partitura)
+    que requieren tratamiento distinto.
+  - Las imágenes en binarized/ eliminan el fondo del papel
+    (manchas de edad, sello de la biblioteca) para centrarse
+    solo en los trazos del escritor.
+  - El test "extra" prueba recuperación cross-domain
+    (ej: una carta → encontrar la partitura del mismo autor).
+
+================================================================
