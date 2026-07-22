@@ -1,0 +1,14 @@
+BARRIDO MAXP — nº de grafos-pagina por volumen (config: AP + hard-neg + page-graphs, ours)
+Encoder atencion, DIM=512, seed 0. Eval: 959 grupos (Book) + 2900 paginas (Page).
+
+  MAXP   | Book Top-1   P@10n | Page Top-1   P@10n
+  ----------------------------------------------------
+  6      |      84.0    85.4  |      64.2    65.3
+  10     |      85.9    86.3  |      68.0    68.6
+  15     |      86.1    86.7  |      69.8    70.6
+  20     |      86.1    86.9  |      70.3    71.0
+  30     |      87.2    88.2  |      71.6    72.6   
+  50     |      86.5    87.7  |      71.6    72.6
+  todas  |      87.1    87.6  |      71.9    72.8   
+
+

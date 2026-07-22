@@ -1,0 +1,4 @@
+c12      sizes=[1, 2]          | Book  85.7/ 86.3 | Page  67.8/ 68.5  (ms_graphs=54929)
+c123     sizes=[1, 2, 3]       | Book  85.8/ 86.6 | Page  68.6/ 69.7  (ms_graphs=85133)
+c1234    sizes=[1, 2, 3, 4]    | Book  86.5/ 87.1 | Page  68.8/ 69.3  (ms_graphs=114831)
+c12345   sizes=[1, 2, 3, 4, 5] | Book  86.0/ 86.0 | Page  67.8/ 68.1  (ms_graphs=143710)

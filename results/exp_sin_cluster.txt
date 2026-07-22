@@ -1,0 +1,4 @@
+SIN CLUSTER (cada recorte = 1 nodo). Top-1/P@10n %
+(referencia CON cluster = Book 87.2/88.2 | Page 71.6/72.6)
+
+sin clustering (recortes)    | Book 86.8/87.6 | Page 74.8/74.8

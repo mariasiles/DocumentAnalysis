@@ -1,0 +1,12 @@
+===================================================================
+ EXPERIMENTOS DE DESTILACION (vector unico + profesor nodo-a-nodo)
+===================================================================
+
+Todos: DIM=512, hard-neg, grafos-pagina de train. 973 libros (943 train / 30 val).
+
+  Variante                    | GRUPO Top-1  P@10n | PAGINA Top-1  P@10n
+  ----------------------------|--------------------|--------------------
+  Solo AP                     |     82.2%   83.1%  |     62.1%   63.1%
+  JOIN + AP +nDCG             |     66.2%   66.9%  |     58.0%   58.7%
+  Solo nDCG                   |     59.5%   60.4%  |     53.4%   52.9%
+

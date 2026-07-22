@@ -1,0 +1,10 @@
+ABLATION — Top-1 / P@10n (%)
+
+Variant                              | Book Top-1  P@10n | Page Top-1   P@10n
+------------------------------------------------------------------------
+Node-to-node (no training)           |      71.1    70.7 |      66.8    65.3
+Encoder + AP                         |      62.9    64.4 |      39.1    40.5
+Encoder + AP + hard negatives        |      56.5    58.0 |      38.2    39.1
+Encoder + AP + page-graphs           |      83.0    84.7 |      63.4    64.1
+Encoder + AP + hard n + page-graphs  |      84.0    85.4 |      64.2    65.3
+

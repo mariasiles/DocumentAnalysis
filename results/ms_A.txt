@@ -1,0 +1,5 @@
+s1       sizes=[1]             | Book  87.9/ 88.0 | Page  70.0/ 70.7  (ms_graphs=25234)
+s2       sizes=[2]             | Book  86.3/ 86.9 | Page  68.2/ 68.5  (ms_graphs=29695)
+s3       sizes=[3]             | Book  84.8/ 85.5 | Page  65.9/ 67.1  (ms_graphs=30204)
+s4       sizes=[4]             | Book  84.7/ 85.2 | Page  65.9/ 65.9  (ms_graphs=29698)
+s5       sizes=[5]             | Book  84.6/ 84.1 | Page  63.1/ 63.6  (ms_graphs=28879)

@@ -1,0 +1,12 @@
+======================================================================
+ EXPERIMENTO TUTOR — ¿TRAZO o CONTENIDO de los nombres?
+======================================================================
+
+  Metodo                       | Nivel  | Queries | Top-1  | P@10n
+  -----------------------------|--------|---------|--------|-------
+  Encoder (atencion, ours)     | GRUPO  |   974   |  0.70% | 1.45%
+  Encoder (atencion, ours)     | PAGINA |  3571   |  1.05% | 1.50%
+  Node-to-node (sin entrenar)  | GRUPO  |   974   |  1.2%  | 1.1%
+  Node-to-node (sin entrenar)  | PAGINA |  3571   |  1.5%  | 1.6%
+
+
